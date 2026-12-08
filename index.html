@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17171d" />
+    <title>Medals — A Hack Club fan page</title>
+    <meta
+      name="description"
+      content="A fan-made shelf for Hack Club medals. Shipped projects, late nights, and the people who made the room better."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand">
+          <img
+            src="/brand/flag-standalone.svg"
+            alt="Hack Club"
+            width="126"
+            height="44"
+          />
+        </a>
+
+        <nav class="nav" aria-label="Main">
+          <a href="#shelf" class="nav-link">The shelf</a>
+          <a href="#how" class="nav-link">How it works</a>
+          <a href="#rarity" class="nav-link">Rarity</a>
+        </nav>
+
+        <div class="header-cta">
+          <a href="https://hackclub.com/join" class="btn btn-cream btn-sm">
+            Join the community
+          </a>
+        </div>
+
+        <details class="mobile-nav">
+          <summary aria-label="Open menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </summary>
+          <div class="mobile-panel">
+            <a href="#shelf">The shelf</a>
+            <a href="#how">How it works</a>
+            <a href="#rarity">Rarity</a>
+            <a href="https://hackclub.com/join" class="btn btn-cream btn-sm">
+              Join the community
+            </a>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+    <main id="main">
+      <section class="hero">
+        <div class="hero-bg" aria-hidden="true">
+          <img
+            src="/brand/background.webp"
+            alt=""
+            width="1920"
+            height="840"
+          />
+        </div>
+
+        <div
+          class="hero-collage hero-collage-left"
+          id="hero-collage-left"
+          aria-hidden="true"
+        ></div>
+        <div
+          class="hero-collage hero-collage-right"
+          id="hero-collage-right"
+          aria-hidden="true"
+        ></div>
+
+        <img
+          class="hero-sticker sticker-h"
+          src="/brand/sticker-h.webp"
+          alt=""
+          aria-hidden="true"
+        />
+        <img
+          class="hero-sticker sticker-flag"
+          src="/brand/sticker-flag.webp"
+          alt=""
+          aria-hidden="true"
+        />
+        <img
+          class="hero-sticker sticker-boba"
+          src="/brand/sticker-boba.webp"
+          alt=""
+          aria-hidden="true"
+        />
+
+        <div class="container hero-content">
+          <h1>
+            Little medals for stuff that's <em>actually real.</em>
+          </h1>
+          <p class="hero-lead">
+            A fan-made shelf for the projects you shipped, the bugs you fixed at
+            3 a.m., and the people who made the room better.
+          </p>
+          <div class="hero-actions">
+            <a href="#shelf" class="btn btn-cream">Browse the shelf</a>
+            <a href="#how" class="btn btn-outline-light">How it works</a>
+          </div>
+          <p class="hero-note">
+            <span id="hero-count">12</span> medals · 4 tiers · fan-made, not
+            official
+          </p>
+        </div>
+
+        <img
+          class="hero-creature"
+          src="/brand/creature.webp"
+          alt=""
+          aria-hidden="true"
+        />
+
+        <div class="hero-wave" aria-hidden="true">
+          <svg viewBox="0 0 1920 40" preserveAspectRatio="none">
+            <path
+              d="M0,40 L0,27 C40,27 40,8 80,8 C120,8 120,27 160,27 C200,27 200,8 240,8 C280,8 280,27 320,27 C360,27 360,8 400,8 C440,8 440,27 480,27 C520,27 520,8 560,8 C600,8 600,27 640,27 C680,27 680,8 720,8 C760,8 760,27 800,27 C840,27 840,8 880,8 C920,8 920,27 960,27 C1000,27 1000,8 1040,8 C1080,8 1080,27 1120,27 C1160,27 1160,8 1200,8 C1240,8 1240,27 1280,27 C1320,27 1320,8 1360,8 C1400,8 1400,27 1440,27 C1480,27 1480,8 1520,8 C1560,8 1560,27 1600,27 C1640,27 1640,8 1680,8 C1720,8 1720,27 1760,27 C1800,27 1800,8 1840,8 C1880,8 1880,27 1920,27 L1920,40 Z"
+              fill="#fff6eb"
+            />
+          </svg>
+        </div>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track" id="ticker-track"></div>
+      </div>
+
+      <section class="section section-cream" id="shelf">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker">The cabinet</p>
+              <h2>Twelve medals. One shelf.</h2>
+            </div>
+            <p class="section-note">
+              Every medal has a rule, a story, and a very good reason to exist.
+              Here are six that people ask about most.
+            </p>
+          </div>
+
+          <div class="medal-grid" id="shelf-grid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="how">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker">How it works</p>
+              <h2>Nobody buys these.</h2>
+            </div>
+            <p class="section-note">
+              A medal is a small thank-you with a paper trail. Here's the whole
+              process, start to finish.
+            </p>
+          </div>
+
+          <ol class="steps">
+            <li class="step">
+              <span class="step-number">01</span>
+              <h3>Do the work</h3>
+              <p>
+                Ship a project, run a workshop, answer a question at midnight.
+                The medal is for the thing, not for wanting the medal.
+              </p>
+            </li>
+            <li class="step">
+              <span class="step-number">02</span>
+              <h3>Someone puts your name in</h3>
+              <p>
+                Club leaders, event organizers, and the people you helped can
+                nominate you. They usually do it before you think to ask.
+              </p>
+            </li>
+            <li class="step">
+              <span class="step-number">03</span>
+              <h3>It lands on the shelf</h3>
+              <p>
+                Your medals live here with the date and the story. No expiry, no
+                levels to grind. Just proof that you did the thing.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section section-cream" id="rarity">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Rarity</p>
+              <h2>Not every medal weighs the same.</h2>
+            </div>
+            <p class="section-note">
+              Four tiers. The metal doesn't change; the odds do.
+            </p>
+          </div>
+
+          <div class="rarity-grid" id="rarity-grid"></div>
+        </div>
+      </section>
+
+      <section class="cta">
+        <div class="container cta-inner">
+          <div>
+            <p class="kicker">Your turn</p>
+            <h2>Go make the first one.</h2>
+            <p>
+              The fastest way to earn a medal is to finish something this week.
+              Hack Club is where you'll find the people to do it with.
+            </p>
+          </div>
+          <a href="https://hackclub.com/join" class="btn btn-light">
+            Join Hack Club
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-top">
+        <div class="footer-brand">
+          <img
+            src="/brand/flag-standalone.svg"
+            alt="Hack Club"
+            width="120"
+            height="42"
+          />
+          <p>
+            Little medals for shipped projects, helpful nights, and showing up
+            when it would've been easier not to.
+          </p>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h3>Explore</h3>
+            <ul>
+              <li><a href="#shelf">The shelf</a></li>
+              <li><a href="#how">How it works</a></li>
+              <li><a href="#rarity">Rarity</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Hack Club</h3>
+            <ul>
+              <li><a href="https://hackclub.com">hackclub.com</a></li>
+              <li><a href="https://hackclub.com/clubs">Start a club</a></li>
+              <li><a href="https://events.hackclub.com">Events</a></li>
+              <li><a href="https://hackclub.com/brand">Brand</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Elsewhere</h3>
+            <ul>
+              <li><a href="https://github.com/hackclub">GitHub</a></li>
+              <li><a href="https://hackclub.com/slack">Slack</a></li>
+              <li>
+                <a href="https://www.instagram.com/starthackclub">Instagram</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <span>© 2026 Medals</span>
+        <span>Hack Club is a 501(c)(3) nonprofit.</span>
+        <span>Unofficial fan page. Logo and art belong to Hack Club.</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
