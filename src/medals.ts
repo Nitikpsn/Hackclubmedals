@@ -33,10 +33,10 @@ export const rarityLabels: Record<Rarity, string> = {
 };
 
 export const rarityNotes: Record<Rarity, string> = {
-  common: "Most people pick one up in their first month of showing up.",
-  rare: "A season of work, or one very long weekend.",
-  epic: "People notice when one of these lands on a shelf.",
-  legendary: "A handful exist. The shelf keeps track anyway.",
+  common: "Pretty easy to get. Most people have one after a month.",
+  rare: "Takes a season of work, or one really long weekend.",
+  epic: "People notice when this one lands on the shelf.",
+  legendary: "Only a few of these exist. Good luck.",
 };
 
 export const medals: Medal[] = [
@@ -46,7 +46,7 @@ export const medals: Medal[] = [
     name: "First Ship",
     tagline: "The one where it finally leaves localhost.",
     description:
-      "You spent a few weeks on something small and stubborn, then pushed it out where people could click it. It broke twice on day one and you fixed it both times. That's the whole job.",
+      "You spent a few weeks on something small, then put it online so people could click it. It broke twice on day one and you fixed it both times. That's the whole job.",
     howTo: [
       "Build a project that's yours",
       "Deploy it with a public link",
@@ -64,7 +64,7 @@ export const medals: Medal[] = [
     name: "Night Owl",
     tagline: "For the commit that fixed it at 3 a.m.",
     description:
-      "The bug made no sense at eleven. So you stayed. At 3:14 a.m. it turned out to be one missing await, and you went to bed feeling like a wizard.",
+      "The bug made no sense at eleven, so you stayed. At 3:14 a.m. it was one missing await, and you went to bed feeling like a wizard.",
     howTo: [
       "Find a bug after midnight",
       "Actually fix it",
@@ -151,7 +151,7 @@ export const medals: Medal[] = [
     name: "Ten Ships",
     tagline: "A habit, not a hobby.",
     description:
-      "Ten projects shipped, not ten tutorials finished. A couple were scrappy weekend things. One or two turned out genuinely good. The shelf doesn't rank them.",
+      "Ten projects shipped, not ten tutorials finished. A couple were scrappy weekend things, one or two turned out really good. The shelf doesn't rank them.",
     howTo: [
       "Ship ten separate projects",
       "Keep each one live or archived",
@@ -221,7 +221,7 @@ export const medals: Medal[] = [
     name: "Outpost",
     tagline: "A quiet room, decent snacks, and a project that got finished.",
     description:
-      "No stage, no judges. Just a handful of people making things together for a weekend, and the thing you'd been putting off finally got done.",
+      "No stage, no judges. Just a few people making things together for a weekend, and that thing you kept putting off finally got done.",
     howTo: [
       "Join an Outpost",
       "Finish a project there",
@@ -252,6 +252,8 @@ export const medals: Medal[] = [
   },
 ];
 
-export function rarityCount(rarity: Rarity) {
-  return medals.filter((medal) => medal.rarity === rarity).length;
+export const getByRarity = (r: Rarity) => medals.filter((m) => m.rarity === r);
+
+export function rarityCount(r: Rarity) {
+  return getByRarity(r).length;
 }
