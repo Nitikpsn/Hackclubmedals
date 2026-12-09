@@ -13,7 +13,7 @@ export function medalArt(medal: Medal, id: string): string {
       xmlns="http://www.w3.org/2000/svg"
     >
       <defs>
-        <linearGradient id="metal-${id}" x1="" y1="0" x2="1" y2="1">
+        <linearGradient id="metal-${id}" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stop-color="#ffeab0" />
           <stop offset="0.32" stop-color="#f5ca4c" />
           <stop offset="0.62" stop-color="#dda71f" />

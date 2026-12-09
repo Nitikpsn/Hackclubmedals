@@ -79,7 +79,7 @@ setHtml(
 setHtml(
   "#hero-collage-right",
   featured
-    .slice(3, 5)
+    .slice(3, 6)
     .map(heroPhoto)
     .join(""),
 );
@@ -164,7 +164,8 @@ if (tickerTrack) {
     .join("");
 
   const group = `<div class="ticker-group">${items}</div>`;
-  tickerTrack.innerHTML = group + group;
+  const loopGroup = `<div class="ticker-group" aria-hidden="true">${items}</div>`;
+  tickerTrack.innerHTML = group + loopGroup;
 }
 
 const hero = document.querySelector<HTMLElement>(".hero");
