@@ -61,12 +61,17 @@
     <main id="main">
       <section class="hero">
         <div class="hero-bg" aria-hidden="true">
-          <img
-            src="/brand/background.webp"
-            alt=""
-            width="1920"
-            height="840"
-          />
+          <picture>
+            <source srcset="/brand/background.avif" type="image/avif" />
+            <img
+              src="/brand/background.webp"
+              alt=""
+              width="1400"
+              height="612"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
         </div>
 
         <div
@@ -80,24 +85,18 @@
           aria-hidden="true"
         ></div>
 
-        <img
-          class="hero-sticker sticker-h"
-          src="/brand/sticker-h.webp"
-          alt=""
-          aria-hidden="true"
-        />
-        <img
-          class="hero-sticker sticker-flag"
-          src="/brand/sticker-flag.webp"
-          alt=""
-          aria-hidden="true"
-        />
-        <img
-          class="hero-sticker sticker-boba"
-          src="/brand/sticker-boba.webp"
-          alt=""
-          aria-hidden="true"
-        />
+        <picture class="hero-sticker sticker-h" aria-hidden="true">
+          <source srcset="/brand/sticker-h.avif" type="image/avif" />
+          <img src="/brand/sticker-h.webp" alt="" width="160" height="160" decoding="async" />
+        </picture>
+        <picture class="hero-sticker sticker-flag" aria-hidden="true">
+          <source srcset="/brand/sticker-flag.avif" type="image/avif" />
+          <img src="/brand/sticker-flag.webp" alt="" width="180" height="186" decoding="async" />
+        </picture>
+        <picture class="hero-sticker sticker-boba" aria-hidden="true">
+          <source srcset="/brand/sticker-boba.avif" type="image/avif" />
+          <img src="/brand/sticker-boba.webp" alt="" width="240" height="300" decoding="async" />
+        </picture>
 
         <div class="container hero-content">
           <h1>
@@ -117,12 +116,10 @@
           </p>
         </div>
 
-        <img
-          class="hero-creature"
-          src="/brand/creature.webp"
-          alt=""
-          aria-hidden="true"
-        />
+        <picture class="hero-creature" aria-hidden="true">
+          <source srcset="/brand/creature.avif" type="image/avif" />
+          <img src="/brand/creature.webp" alt="" width="1000" height="796" decoding="async" />
+        </picture>
 
         <div class="hero-wave" aria-hidden="true">
           <svg viewBox="0 0 1920 40" preserveAspectRatio="none">
@@ -238,6 +235,8 @@
             alt="Hack Club"
             width="120"
             height="42"
+            loading="lazy"
+            decoding="async"
           />
           <p>
             Little medals for shipped projects, helpful nights, and showing up
