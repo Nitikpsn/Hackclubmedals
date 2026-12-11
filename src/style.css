@@ -48,6 +48,7 @@
   --font-sans: "Phantom Sans", system-ui, -apple-system, "Segoe UI", Roboto,
     sans-serif;
   --font-display: Zarathustra, "Iowan Old Style", Georgia, serif;
+  --font-hand: "Caveat", "Comic Sans MS", cursive;
   --shadow-card: 0 2px 16px rgba(0, 0, 0, 0.06);
   --shadow-lift: 0 24px 50px rgba(23, 23, 29, 0.12);
 }
@@ -139,6 +140,29 @@ button {
   top: 0;
 }
 
+.hand {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.top-note {
+  padding: 8px 16px;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.top-note span {
+  display: inline-block;
+  transform: rotate(-0.4deg);
+}
+
 .kicker {
   display: flex;
   align-items: center;
@@ -165,9 +189,10 @@ button {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 14px 28px;
-  border: 2px solid transparent;
-  border-radius: 999px;
+  padding: 13px 26px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 3px 3px 0 rgba(23, 23, 29, 0.85);
   font-family: var(--font-sans);
   font-size: 1rem;
   font-weight: 600;
@@ -175,25 +200,26 @@ button {
   white-space: nowrap;
   cursor: pointer;
   transition:
-    transform 150ms ease,
+    transform 120ms ease,
+    box-shadow 120ms ease,
     background-color 150ms ease,
     border-color 150ms ease,
-    color 150ms ease,
-    box-shadow 150ms ease;
+    color 150ms ease;
 }
 
 .btn:hover {
-  transform: translateY(-2px);
+  transform: translate(-1px, -2px);
+  box-shadow: 5px 6px 0 rgba(23, 23, 29, 0.85);
 }
 
 .btn:active {
-  transform: translateY(0) scale(0.98);
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 rgba(23, 23, 29, 0.85);
 }
 
 .btn-primary {
   background: var(--red);
   color: #fff;
-  box-shadow: 0 5px 16px rgba(236, 55, 80, 0.32);
 }
 
 .btn-primary:hover {
@@ -207,28 +233,31 @@ button {
 
 .btn-cream:hover {
   background: #fff;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.24);
 }
 
 .btn-outline-light {
-  border-color: rgba(255, 246, 235, 0.28);
+  border-color: rgba(255, 246, 235, 0.45);
   background: rgba(255, 246, 235, 0.04);
   color: var(--cream);
+  box-shadow: 3px 3px 0 rgba(255, 246, 235, 0.22);
 }
 
 .btn-outline-light:hover {
-  border-color: rgba(255, 246, 235, 0.6);
+  border-color: rgba(255, 246, 235, 0.85);
   background: rgba(255, 246, 235, 0.1);
+  box-shadow: 5px 6px 0 rgba(255, 246, 235, 0.28);
 }
 
 .btn-ghost {
   background: transparent;
-  border-color: rgba(23, 23, 29, 0.16);
+  border-color: rgba(23, 23, 29, 0.3);
   color: var(--ink);
+  box-shadow: none;
 }
 
 .btn-ghost:hover {
   border-color: var(--ink);
+  box-shadow: 2px 2px 0 rgba(23, 23, 29, 0.85);
 }
 
 .btn-light {
@@ -241,7 +270,7 @@ button {
 }
 
 .btn-sm {
-  padding: 10px 20px;
+  padding: 9px 18px;
   font-size: 0.94rem;
 }
 
@@ -250,10 +279,8 @@ button {
   top: 0;
   z-index: 50;
   border-bottom: 1px solid var(--line-cream);
-  background: rgba(23, 23, 29, 0.88);
+  background: rgba(23, 23, 29, 0.96);
   color: var(--cream);
-  backdrop-filter: blur(16px) saturate(1.2);
-  -webkit-backdrop-filter: blur(16px) saturate(1.2);
 }
 
 .header-inner {
@@ -491,6 +518,11 @@ button {
   animation: hero-bg-in 1500ms ease both;
 }
 
+.hero.is-idle .hero-photo,
+.hero.is-idle .hero h1 em {
+  animation-play-state: paused;
+}
+
 @keyframes hero-bg-in {
   from {
     opacity: 0;
@@ -504,26 +536,31 @@ button {
 }
 
 .hero h1 em {
-  background-size: 220% 100%;
-  animation: hero-shimmer 9s ease-in-out infinite;
-}
-
-@keyframes hero-shimmer {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
+  color: var(--ink);
+  font-style: italic;
+  padding: 0 0.08em;
+  background: linear-gradient(
+    180deg,
+    transparent 8%,
+    #f9c846 8%,
+    #f9c846 92%,
+    transparent 92%
+  );
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .hero-collage,
 .hero-sticker,
 .hero-creature {
   transition: translate 300ms ease-out;
-  will-change: translate;
+}
+
+.hero-sticker img,
+.hero-creature img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .hero-collage-left {
@@ -605,19 +642,18 @@ button {
 }
 
 .hero h1 em {
+  color: var(--ink);
   font-style: italic;
-  color: transparent;
+  padding: 0 0.08em;
   background: linear-gradient(
-    100deg,
-    #f9c846 0%,
-    #f28a3c 20%,
-    #ec3750 38%,
-    #a633d6 62%,
-    #338eda 82%,
-    #33d6a6 100%
+    180deg,
+    transparent 8%,
+    #f9c846 8%,
+    #f9c846 92%,
+    transparent 92%
   );
-  -webkit-background-clip: text;
-  background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .hero-lead {
@@ -627,12 +663,31 @@ button {
   line-height: 1.6;
 }
 
+.hero-eyebrow {
+  margin: 0 0 4px;
+  color: #f9c846;
+  font-size: 1.5rem;
+  transform: rotate(-2deg);
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
   margin-top: 34px;
+}
+
+.hero-doodle {
+  position: absolute;
+  bottom: 190px;
+  left: 12%;
+  z-index: 4;
+  margin: 0;
+  color: #f9c846;
+  font-size: 1.45rem;
+  transform: rotate(-7deg);
+  pointer-events: none;
 }
 
 .hero-note {
@@ -829,7 +884,8 @@ button {
   animation: ticker 52s linear infinite;
 }
 
-.ticker:hover .ticker-track {
+.ticker:hover .ticker-track,
+.ticker.is-idle .ticker-track {
   animation-play-state: paused;
 }
 
@@ -916,13 +972,23 @@ button {
   flex-direction: column;
   padding: 16px;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 22px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
   background: #fff;
+  box-shadow: 5px 5px 0 rgba(23, 23, 29, 0.1);
+  transform: rotate(-0.5deg);
   transition:
     transform 200ms ease,
     box-shadow 200ms ease,
     border-color 200ms ease;
+}
+
+.medal-card:nth-child(2n) {
+  transform: rotate(0.7deg);
+}
+
+.medal-card:nth-child(3n) {
+  transform: rotate(-0.9deg);
 }
 
 .medal-card::before {
@@ -950,17 +1016,31 @@ button {
 }
 
 .medal-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(23, 23, 29, 0.16);
-  box-shadow: var(--shadow-lift);
+  transform: rotate(0) translateY(-5px);
+  border-color: var(--ink);
+  box-shadow: 9px 11px 0 rgba(23, 23, 29, 0.16);
 }
 
 .medal-card-art {
+  position: relative;
   display: grid;
   place-items: center;
   min-height: 236px;
   padding: 20px;
-  border-radius: 14px;
+  border-radius: 10px;
+}
+
+.medal-card-art::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 74px;
+  height: 22px;
+  background: rgba(249, 200, 70, 0.78);
+  border: 1px solid rgba(23, 23, 29, 0.08);
+  transform: translateX(-50%) rotate(-2deg);
+  pointer-events: none;
 }
 
 .tint-build {
@@ -1083,9 +1163,19 @@ button {
 
 .step {
   padding: 30px;
-  border: 1px solid rgba(23, 23, 29, 0.08);
-  border-radius: 22px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
   background: var(--cream);
+  box-shadow: 5px 5px 0 rgba(23, 23, 29, 0.1);
+  transform: rotate(-0.6deg);
+}
+
+.step:nth-child(2) {
+  transform: rotate(0.5deg);
+}
+
+.step:nth-child(3) {
+  transform: rotate(-0.4deg);
 }
 
 .step-number {
@@ -1120,13 +1210,19 @@ button {
 
 .rarity-card {
   padding: 26px 22px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
   background: linear-gradient(
     180deg,
     color-mix(in srgb, var(--rarity) 7%, #fff),
     #fff 62%
   );
+  box-shadow: 4px 4px 0 rgba(23, 23, 29, 0.1);
+  transform: rotate(0.4deg);
+}
+
+.rarity-card:nth-child(2n) {
+  transform: rotate(-0.6deg);
 }
 
 .rarity-card-top {
@@ -1163,6 +1259,68 @@ button {
   color: var(--muted);
   font-size: 0.92rem;
   line-height: 1.5;
+}
+
+.maker {
+  background: #fff;
+}
+
+.maker-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 34px;
+  padding: 42px;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  background: var(--cream);
+  box-shadow: 8px 8px 0 rgba(23, 23, 29, 0.12);
+  transform: rotate(-0.35deg);
+}
+
+.maker-card::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 110px;
+  height: 26px;
+  background: rgba(249, 200, 70, 0.8);
+  border: 1px solid rgba(23, 23, 29, 0.08);
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+.maker-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: #f9c846;
+  box-shadow: 4px 4px 0 rgba(23, 23, 29, 0.18);
+  font-size: 2.7rem;
+  line-height: 1;
+  transform: rotate(-6deg);
+}
+
+.maker-copy h2 {
+  margin: 12px 0 14px;
+  font-size: clamp(2rem, 3.8vw, 3rem);
+}
+
+.maker-copy p {
+  max-width: 62ch;
+  color: var(--muted);
+}
+
+.maker-signoff {
+  margin-top: 16px !important;
+  color: var(--red-dark) !important;
+  font-size: 1.5rem;
+  transform: rotate(-1deg);
+  transform-origin: left center;
 }
 
 .cta {
@@ -1298,7 +1456,8 @@ button {
 @media (max-width: 1200px) {
   .hero-collage,
   .hero-sticker,
-  .hero-creature {
+  .hero-creature,
+  .hero-doodle {
     display: none;
   }
 }
@@ -1418,6 +1577,19 @@ button {
 
   .rarity-grid {
     grid-template-columns: 1fr;
+  }
+
+  .maker-card {
+    flex-direction: column;
+    gap: 22px;
+    padding: 28px 22px;
+  }
+
+  .maker-avatar {
+    width: 84px;
+    height: 84px;
+    font-size: 2.1rem;
+    transform: rotate(-5deg);
   }
 
   .cta {
