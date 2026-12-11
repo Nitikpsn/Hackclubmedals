@@ -226,23 +226,46 @@ const progressBar = document.querySelector<HTMLElement>(
 );
 
 if (progressBar) {
-  const updateProgress = () => {
-    const root = document.documentElement;
-    const max = root.scrollHeight - window.innerHeight;
+  const root = document.documentElement;
+  let max = 0;
+  let frame = 0;
+
+  const measure = () => {
+    max = root.scrollHeight - window.innerHeight;
+  };
+
+  const applyProgress = () => {
+    frame = 0;
     const value = max > 0 ? Math.min(1, window.scrollY / max) : 0;
 
     progressBar.style.transform = `scaleX(${value})`;
   };
 
-  updateProgress();
-  window.addEventListener("scroll", updateProgress, { passive: true });
-  window.addEventListener("resize", updateProgress);
+  const queueProgress = () => {
+    if (!frame) {
+      frame = requestAnimationFrame(applyProgress);
+    }
+  };
+
+  measure();
+  applyProgress();
+  window.addEventListener("scroll", queueProgress, { passive: true });
+  window.addEventListener("resize", () => {
+    measure();
+    queueProgress();
+  });
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(() => {
+      measure();
+      queueProgress();
+    }).observe(document.body);
+  }
 }
 
 const navLinks = Array.from(
   document.querySelectorAll<HTMLAnchorElement>(".nav-link"),
 );
-const navSections = ["shelf", "how", "rarity"]
+const navSections = ["shelf", "how", "rarity", "about"]
   .map((id) => document.getElementById(id))
   .filter((section): section is HTMLElement => section !== null);
 
@@ -274,7 +297,7 @@ if (
 
 if (!reduceMotion && "IntersectionObserver" in window) {
   const revealTargets = document.querySelectorAll<HTMLElement>(
-    ".section-head, .step, .medal-card, .rarity-card, .cta-inner",
+    ".section-head, .step, .medal-card, .rarity-card, .maker-card, .cta-inner",
   );
 
   const revealObserver = new IntersectionObserver(
@@ -290,8 +313,8 @@ if (!reduceMotion && "IntersectionObserver" in window) {
         element.style.opacity = "";
         element.animate(
           [
-            { opacity: 0, transform: "translateY(26px)" },
-            { opacity: 1, transform: "none" },
+            { opacity: 0, translate: "0 26px" },
+            { opacity: 1, translate: "0 0" },
           ],
           {
             duration: 720,
@@ -319,5 +342,20 @@ if (!reduceMotion && "IntersectionObserver" in window) {
     );
     revealObserver.observe(element);
   });
+}
+
+if ("IntersectionObserver" in window) {
+  const idleObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        entry.target.classList.toggle("is-idle", !entry.isIntersecting);
+      }
+    },
+    { rootMargin: "120px 0px" },
+  );
+
+  document
+    .querySelectorAll<HTMLElement>(".hero, .ticker")
+    .forEach((element) => idleObserver.observe(element));
 }
 

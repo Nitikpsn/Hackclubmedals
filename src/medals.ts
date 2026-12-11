@@ -33,10 +33,10 @@ export const rarityLabels: Record<Rarity, string> = {
 };
 
 export const rarityNotes: Record<Rarity, string> = {
-  common: "Pretty easy to get. Most people have one after a month.",
-  rare: "Takes a season of work, or one really long weekend.",
-  epic: "People notice when this one lands on the shelf.",
-  legendary: "Only a few of these exist. Good luck.",
+  common: "pretty easy. most people have one within a month.",
+  rare: "takes a season of work, or one really long weekend.",
+  epic: "people notice when this one shows up.",
+  legendary: "like 2 of these exist. good luck lol.",
 };
 
 export const medals: Medal[] = [
