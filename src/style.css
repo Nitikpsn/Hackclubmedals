@@ -119,6 +119,14 @@ button {
   outline-offset: 3px;
 }
 
+.site-header :focus-visible,
+.hero :focus-visible,
+.ticker :focus-visible,
+.cta :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--cream);
+}
+
 .container {
   width: min(1180px, calc(100% - 48px));
   margin-inline: auto;
@@ -148,7 +156,7 @@ button {
 
 .top-note {
   padding: 8px 16px;
-  background: var(--red);
+  background: var(--red-dark);
   color: #fff;
   font-size: 0.68rem;
   font-weight: 700;
@@ -425,7 +433,10 @@ button {
   flex-direction: column;
   gap: 2px;
   width: 248px;
+  max-height: calc(100dvh - 90px);
   padding: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   border: 1px solid var(--line-cream);
   border-radius: 18px;
   background: var(--ink-soft);
@@ -641,21 +652,6 @@ button {
   letter-spacing: -0.03em;
 }
 
-.hero h1 em {
-  color: var(--ink);
-  font-style: italic;
-  padding: 0 0.08em;
-  background: linear-gradient(
-    180deg,
-    transparent 8%,
-    #f9c846 8%,
-    #f9c846 92%,
-    transparent 92%
-  );
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
 .hero-lead {
   max-width: 54ch;
   color: var(--muted-cream);
@@ -692,7 +688,7 @@ button {
 
 .hero-note {
   margin-top: 22px;
-  color: rgba(255, 246, 235, 0.48);
+  color: rgba(255, 246, 235, 0.62);
   font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -752,7 +748,7 @@ button {
 
 .hero-photo figcaption span {
   flex: none;
-  color: rgba(23, 23, 29, 0.48);
+  color: rgba(23, 23, 29, 0.62);
   font-size: 0.56rem;
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -922,7 +918,7 @@ button {
 }
 
 .ticker-date {
-  color: rgba(255, 246, 235, 0.45);
+  color: rgba(255, 246, 235, 0.55);
 }
 
 @keyframes ticker {
@@ -1403,7 +1399,7 @@ button {
 
 .footer-col h3 {
   margin-bottom: 16px;
-  color: rgba(255, 246, 235, 0.45);
+  color: rgba(255, 246, 235, 0.6);
   font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 600;
@@ -1438,7 +1434,7 @@ button {
   margin-top: 56px;
   padding-top: 24px;
   border-top: 1px solid var(--line-cream);
-  color: rgba(255, 246, 235, 0.48);
+  color: rgba(255, 246, 235, 0.58);
   font-size: 0.8rem;
 }
 
@@ -1524,10 +1520,6 @@ button {
   .hero h1 {
     margin-bottom: 22px;
     font-size: clamp(2.55rem, 9.4vw, 3.4rem);
-  }
-
-  .hero-break {
-    display: none;
   }
 
   .hero-actions {
