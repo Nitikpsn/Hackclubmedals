@@ -67,6 +67,7 @@ function medalCard(medal: Medal) {
 }
 
 setText("#hero-count", String(medals.length));
+setText("#tier-count", String(rarities.length));
 
 setHtml(
   "#hero-collage-left",
@@ -282,10 +283,16 @@ if (
         }
 
         navLinks.forEach((link) => {
-          link.classList.toggle(
-            "is-active",
-            link.getAttribute("href") === `#${entry.target.id}`,
-          );
+          const isActive =
+            link.getAttribute("href") === `#${entry.target.id}`;
+
+          link.classList.toggle("is-active", isActive);
+
+          if (isActive) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
         });
       }
     },
@@ -293,6 +300,33 @@ if (
   );
 
   navSections.forEach((section) => navObserver.observe(section));
+}
+
+const mobileNav = document.querySelector<HTMLDetailsElement>(".mobile-nav");
+
+if (mobileNav) {
+  mobileNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileNav.open = false;
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && mobileNav.open) {
+      mobileNav.open = false;
+      mobileNav.querySelector("summary")?.focus();
+    }
+  });
+
+  document.addEventListener("pointerdown", (event) => {
+    if (
+      mobileNav.open &&
+      event.target instanceof Node &&
+      !mobileNav.contains(event.target)
+    ) {
+      mobileNav.open = false;
+    }
+  });
 }
 
 if (!reduceMotion && "IntersectionObserver" in window) {
